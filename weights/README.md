@@ -2,8 +2,6 @@
 
 Download `Hyan-weights.zip` into the `Hyan/` repository root. [Google Drive](https://drive.google.com/file/d/1ro2yRra0gGQYnub7srZGk2-D_K3locCC/view?usp=drive_link)
 
-<!-- Replace GOOGLE_DRIVE_WEIGHTS_URL with the public download link. -->
-
 The archive keeps the checkpoints and the example in two separate folders. Extract it from `Hyan/` so that both folders sit at the repository root, then verify all five files.
 
 ```bash

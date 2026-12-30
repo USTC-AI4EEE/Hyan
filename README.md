@@ -1,6 +1,6 @@
 # Hyan
 
-Hyan DE is a deep ensemble for global weather forecasting. This release includes the four checkpoints used in the WeatherBench2 evaluation. [Paper (PDF)](https://arxiv.org/pdf/2612.05152)
+Hyan is a 1.5° global deep-learning ensemble weather forecasting model built on a Transformer architecture with state-adaptive hidden perturbations. At each injection layer, a lightweight bottleneck network predicts mixing coefficients from local latent features, producing spatially varying perturbations conditioned on the atmospheric state. Each ensemble member is generated in a single forward pass per forecast step. This release includes the four checkpoints of Hyan DE, the deep-ensemble variant, used in the WeatherBench2 evaluation. [Paper (PDF)](https://arxiv.org/pdf/2612.05152)
 
 <p align="center">
   <img src="assets/hyan-jet-15d.webp" width="480" alt="Four Hyan forecasts of the 250 hPa jet stream over 15 days. The 45 m/s contours for DE00 (cyan), DE01 (orange), DE02 (pink) and DE03 (green) start close together and gradually diverge.">
@@ -32,7 +32,7 @@ For a particular CPU or CUDA build of PyTorch, install matching `torch` and `tor
 | Input | `(2, 82, 121, 240)` | Float32 physical values at `t−12h` and `t`, oldest frame first |
 | Output | `(4, 82, 121, 240)` | Float32 physical values at `t+12h`, ordered `DE00, DE01, DE02, DE03` |
 
-The first axis follows the checkpoint number. For example, `forecast[0]` comes from `DE00.bin`. Each checkpoint has a fixed random stream for a given initialization time and `--seed` (default `20201201`). Times without a UTC offset are interpreted as UTC.
+In the output array, the first axis follows the checkpoint number; for example, `forecast[0]` comes from `DE00.bin`. Each checkpoint has a fixed random stream for a given initialization time and `--seed` (default `20201201`). Times without a UTC offset are interpreted as UTC.
 
 The grid is 1.5° with latitude from 90°N to 90°S and longitude from 0° to 358.5°E. Both arrays use the channel order below.
 
@@ -54,13 +54,13 @@ The pressure-level order in hPa is `1000, 925, 850, 700, 600, 500, 400, 300, 250
 ## Repository files
 
 - `forecast.py` runs one forward call per checkpoint at the same lead time.
-- `model/hyan.py` defines the Hyan encoder, processor and decoder from `tyan_v2_12h_ours_add.py`.
-- `model/weather_swin.py` contains the shared attention blocks and stochastic noise injection.
+- `model/hyan.py` defines the Hyan encoder, processor and decoder.
+- `model/weather_swin.py` contains the shared attention blocks and the adaptive noise-injection module.
 - `normalization/` contains the surface and pressure-level means and standard deviations, together with the two static fields.
 - `weights/` contains download instructions and SHA-256 checksums. Extracting the archive adds the four checkpoints `DE00.bin` through `DE03.bin` to this folder.
 - `examples/` is created by extracting the archive and contains the example input `era5_20200101_00.npy`.
 
-The model includes the pure-PyTorch inverse spherical harmonic transform used in evaluation, taken from torch-harmonics 0.8.1 under BSD-3-Clause. [Third-party license](model/_torch_harmonics/LICENSE) · [torch-harmonics](https://github.com/NVIDIA/torch-harmonics)
+The model includes the pure-PyTorch inverse spherical harmonic transform from torch-harmonics 0.8.1 (BSD-3-Clause), used to generate the spherical noise. [Third-party license](model/_torch_harmonics/LICENSE) · [torch-harmonics](https://github.com/NVIDIA/torch-harmonics)
 
 ## Data attribution
 
