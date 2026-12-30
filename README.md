@@ -10,7 +10,7 @@ Hyan DE is a deep ensemble for global weather forecasting. This release includes
 
 The example script runs one 12-hour step per checkpoint and saves all four forecasts in a single NumPy array.
 
-Download `Hyan-weights.zip` into the `Hyan/` directory. It contains all four checkpoints and the two-frame ERA5 example. [Download and verification instructions](weights/README.md)
+Download `Hyan-weights.zip` into the `Hyan/` directory. Extracting it from there puts the four checkpoints in `weights/` and the two-frame ERA5 example in `examples/`. [Download and verification instructions](weights/README.md)
 
 Run these commands from `Hyan/` with Python 3.11.
 
@@ -57,7 +57,8 @@ The pressure-level order in hPa is `1000, 925, 850, 700, 600, 500, 400, 300, 250
 - `model/hyan.py` defines the Hyan encoder, processor and decoder from `tyan_v2_12h_ours_add.py`.
 - `model/weather_swin.py` contains the shared attention blocks and stochastic noise injection.
 - `normalization/` contains the surface and pressure-level means and standard deviations, together with the two static fields.
-- `weights/` contains download instructions and SHA-256 checksums. Extracting the archive adds `weights/DE00.bin` through `weights/DE03.bin` and `examples/era5_20200101_00.npy`.
+- `weights/` contains download instructions and SHA-256 checksums. Extracting the archive adds the four checkpoints `DE00.bin` through `DE03.bin` to this folder.
+- `examples/` is created by extracting the archive and contains the example input `era5_20200101_00.npy`.
 
 The model includes the pure-PyTorch inverse spherical harmonic transform used in evaluation, taken from torch-harmonics 0.8.1 under BSD-3-Clause. [Third-party license](model/_torch_harmonics/LICENSE) · [torch-harmonics](https://github.com/NVIDIA/torch-harmonics)
 
