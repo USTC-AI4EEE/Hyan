@@ -1,6 +1,6 @@
 # Hyan DE checkpoints and ERA5 example
 
-Download `Hyan-weights.zip` (1.63 GB) into the `Hyan/` repository root. [Google Drive](https://drive.google.com/file/d/1ro2yRra0gGQYnub7srZGk2-D_K3locCC/view?usp=drive_link)
+Download `Hyan-weights.zip` into the `Hyan/` repository root. [Google Drive](https://drive.google.com/file/d/1ro2yRra0gGQYnub7srZGk2-D_K3locCC/view?usp=drive_link)
 
 <!-- Replace GOOGLE_DRIVE_WEIGHTS_URL with the public download link. -->
 
